@@ -1,42 +1,33 @@
-
 import os
-import glob
+
+#from os import scandir
+#from os.path import getsize
 
 #Specify the directory path:
 path = "C:/Users/kamil-l/Downloads"
 
-# shoudnt change anything on server/only local directory
+# shoudnt change anything on server/only local directory:
 
 os.makedirs(path, exist_ok=True)
 
 # Initialize an empty list to store file names:
 filelist = []
 
-#Traverse the directory tree
+#Traverse the directory tree:
 for root, dirs, files in os.walk(path):
     for file in files:
         # Add the full path of the file to the list:
         filelist.append(os.path.join(root, file))
 
-#filter files with py. extension:
-
-filelist = []
-for root, dirs, files in os.walk(path):
-    for file in files:
-        filelist.append(os.path.join(root, file))
-
 #count all files in directory and sub-directories:
-
     path = "C:/Users/kamil-l/Downloads"
     filelist = []
 
 #initialize file counter:
 file_count = 0
 
-# Traverse the directory tree
 for root, dirs, files in os.walk(path):
     file_count += len(files)
-
 
     for file in files:
         print("File:", file)
@@ -62,14 +53,13 @@ def get_size(file_path):
     gb_size = mb_size / 1024
     return f"{gb_size:.2f} GB"
 
-print(f'Total number of files: {file_count}')
+def get_extension(file_path):
+    extension = os.path.splitext(file_path)[1]
+files_by_extension = {}
+result = {
+    "total_files": file_count,
+    "files_by_extension": files_by_extension
+}
 
-#use globe module
-
-glob.glob(path + "/*")
-
-print(files)
-
-# Print all file names:
-for name in filelist:
-    print(name)
+print(result["total_files"])
+print(result["files_by_extension"])
